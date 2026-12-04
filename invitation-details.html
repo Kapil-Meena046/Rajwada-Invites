@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5ee">
+  <meta name="description" content="Personalise your Rajwada wedding invitation.">
+  <title>Personalise your invitation — Rajwada Invites</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="details.css">
+  <script src="details.js" defer></script>
+</head>
+<body>
+  <header class="details-header">
+    <a class="brand" href="index.html" aria-label="Rajwada Invites home"><span class="brand-mark" aria-hidden="true"><span></span></span><span class="brand-name">Rajwada <i>Invites</i><small>WEDDING STUDIO · JAIPUR</small></span></a>
+    <a class="back-link" href="index.html">← <span data-copy="back">Back to invitations</span></a>
+  </header>
+  <main class="details-layout">
+    <aside class="selected-design" aria-label="Selected invitation">
+      <p class="eyebrow"><span>✳</span> <span data-copy="selected">Your selected design</span></p>
+      <div class="selected-frame" id="selected-frame"><img id="selected-image" alt=""><video id="selected-video" muted playsinline loop hidden></video><span class="frame-corner corner-tl"></span><span class="frame-corner corner-br"></span></div>
+      <div class="selected-caption"><div><p class="selected-kicker" data-copy="rajwada">THE RAJWADA EDITION</p><h1 id="selected-title">Wedding invitation</h1></div><span class="selected-price" id="selected-price">₹99</span></div>
+      <p class="selected-note" data-copy="previewnote">Your design is ready to make your own. Add your celebration details on the right.</p>
+      <span class="selected-flourish" aria-hidden="true">❧</span>
+    </aside>
+
+    <section class="details-form-side" aria-labelledby="form-title">
+      <div class="form-topline"><span class="eyebrow"><span>01</span> <span data-copy="personalise">Personalise your invitation</span></span>
+        <div class="language-toggle" role="group" aria-label="Choose form language"><button type="button" class="language-button active" data-lang="en" aria-pressed="true">English</button><span aria-hidden="true">/</span><button type="button" class="language-button" data-lang="hi" aria-pressed="false">हिन्दी</button></div>
+      </div>
+      <h2 id="form-title" data-copy="title">Fill in these details before continuing</h2>
+      <p class="form-intro" data-copy="intro">Share a few details so we can personalise your wedding invitation beautifully.</p>
+
+      <form id="personalisation-form">
+        <details class="form-accordion" open>
+          <summary><span class="section-icon">♡</span><span class="section-heading"><strong data-copy="couple">Couple Information</strong><small data-copy="coupleSub">The names at the heart of your celebration</small></span><span class="accordion-chevron">⌄</span></summary>
+          <div class="accordion-content two-column">
+            <label><span data-copy="bride">Bride's name</span><input name="bride" type="text" autocomplete="off" required placeholder="e.g. Aanya Sharma" data-placeholder="bridePh"></label>
+            <label><span data-copy="groom">Groom's name</span><input name="groom" type="text" autocomplete="off" required placeholder="e.g. Arjun Singh" data-placeholder="groomPh"></label>
+          </div>
+        </details>
+
+        <details class="form-accordion">
+          <summary><span class="section-icon">♧</span><span class="section-heading"><strong data-copy="parents">Parents' Information</strong><small data-copy="parentsSub">Honour the families joining together</small></span><span class="accordion-chevron">⌄</span></summary>
+          <div class="accordion-content two-column">
+            <label><span data-copy="brideParents">Bride's parents</span><input name="brideParents" type="text" placeholder="e.g. Meera & Rajesh Sharma" data-placeholder="brideParentsPh"></label>
+            <label><span data-copy="groomParents">Groom's parents</span><input name="groomParents" type="text" placeholder="e.g. Kavita & Mahendra Singh" data-placeholder="groomParentsPh"></label>
+          </div>
+        </details>
+
+        <details class="form-accordion">
+          <summary><span class="section-icon">✿</span><span class="section-heading"><strong data-copy="photos">Couple Photos</strong><small data-copy="photosSub">Add photographs for your invitation</small></span><span class="accordion-chevron">⌄</span></summary>
+          <div class="accordion-content">
+            <label class="upload-box"><span class="upload-symbol">＋</span><span><strong data-copy="uploadPhotos">Choose couple photos</strong><small data-copy="photoHint">JPG, PNG or WebP · up to 10 MB each</small></span><input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple><span class="upload-action" data-copy="browse">Browse</span></label>
+            <div class="file-list" id="photo-list" aria-live="polite"></div>
+          </div>
+        </details>
+
+        <details class="form-accordion">
+          <summary><span class="section-icon">◷</span><span class="section-heading"><strong data-copy="events">Wedding Events</strong><small data-copy="eventsSub">Add the ceremonies and celebration details</small></span><span class="accordion-chevron">⌄</span></summary>
+          <div class="accordion-content event-list" id="event-list">
+            <div class="event-card">
+              <div class="event-card-top"><strong data-copy="eventOne">Event 1</strong><button type="button" class="remove-event" aria-label="Remove event" hidden>×</button></div>
+              <div class="event-grid">
+                <label class="full-field"><span data-copy="eventName">Event name</span><input name="eventName[]" type="text" placeholder="e.g. Mehendi" data-placeholder="eventNamePh"></label>
+                <label><span data-copy="eventDate">Date</span><input name="eventDate[]" type="date"></label>
+                <label><span data-copy="eventTime">Time</span><input name="eventTime[]" type="time"></label>
+                <label class="full-field"><span data-copy="eventDetails">Venue or other details</span><textarea name="eventDetails[]" rows="2" placeholder="Add venue, address or a note" data-placeholder="eventDetailsPh"></textarea></label>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="add-event" id="add-event"><span>＋</span> <span data-copy="addEvent">Add another event</span></button>
+        </details>
+
+        <details class="form-accordion">
+          <summary><span class="section-icon">♫</span><span class="section-heading"><strong data-copy="music">Background Music</strong><small data-copy="musicSub">Set a musical mood for your invitation</small></span><span class="accordion-chevron">⌄</span></summary>
+          <div class="accordion-content music-fields">
+            <label><span data-copy="songName">Music or song name</span><input name="musicName" type="text" placeholder="e.g. a favourite wedding song" data-placeholder="songPh"></label>
+            <span class="or-divider" data-copy="or">OR</span>
+            <label class="upload-box audio-upload"><span class="upload-symbol">♫</span><span><strong data-copy="uploadAudio">Upload an audio file</strong><small data-copy="audioHint">MP3, M4A or WAV · up to 15 MB</small></span><input name="musicFile" id="music-file" type="file" accept="audio/mpeg,audio/mp4,audio/wav,audio/x-wav"><span class="upload-action" data-copy="browse">Browse</span></label>
+            <div class="file-list" id="audio-list" aria-live="polite"></div>
+          </div>
+        </details>
+        <div class="form-actions"><p class="form-message" id="form-message" role="status" aria-live="polite"></p><button class="continue-button" type="submit"><span data-copy="continue">Save details & continue</span><b aria-hidden="true">↗</b></button></div>
+        <p class="privacy-note"><span>✦</span> <span data-copy="privacy">Your details stay private and are only used for your invitation.</span></p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

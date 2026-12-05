@@ -33,7 +33,21 @@
       <h2 id="form-title" data-copy="title">Fill in these details before continuing</h2>
       <p class="form-intro" data-copy="intro">Share a few details so we can personalise your wedding invitation beautifully.</p>
 
-      <form id="personalisation-form">
+      <section class="whatsapp-order" aria-labelledby="whatsapp-title">
+        <p class="order-status"><span aria-hidden="true">✳</span> ORDER THROUGH WHATSAPP · AVAILABLE NOW</p>
+        <h3 id="whatsapp-title">Let’s create your invitation together</h3>
+        <ol class="order-steps">
+          <li><strong>Take a screenshot</strong> of your selected invitation shown on this page.</li>
+          <li><strong>Send it on WhatsApp</strong> with the couple’s names, parents’ names, wedding events, dates, timings and venue details.</li>
+          <li>Add any <strong>photo or music requests</strong>. I’ll prepare your invitation and share a payment QR code with you on WhatsApp.</li>
+        </ol>
+        <a class="whatsapp-button" id="whatsapp-order" href="https://wa.me/919521382238" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◉</span> Chat on WhatsApp <b aria-hidden="true">↗</b></a>
+        <p class="whatsapp-number">WhatsApp · +91 95213 82238</p>
+      </section>
+
+      <div class="coming-soon-note" role="status"><span aria-hidden="true">✦</span><div><strong>Personalise online · Coming soon</strong><small>This form is under development and does not submit your order yet. Please use WhatsApp to order now.</small></div></div>
+
+      <form id="personalisation-form" aria-label="Online personalisation form, coming soon">
         <details class="form-accordion" open>
           <summary><span class="section-icon">♡</span><span class="section-heading"><strong data-copy="couple">Couple Information</strong><small data-copy="coupleSub">The names at the heart of your celebration</small></span><span class="accordion-chevron">⌄</span></summary>
           <div class="accordion-content two-column">
@@ -83,7 +97,7 @@
             <div class="file-list" id="audio-list" aria-live="polite"></div>
           </div>
         </details>
-        <div class="form-actions"><p class="form-message" id="form-message" role="status" aria-live="polite"></p><button class="continue-button" type="submit"><span data-copy="continue">Save details & continue</span><b aria-hidden="true">↗</b></button></div>
+        <div class="form-actions"><p class="form-message" id="form-message" role="status" aria-live="polite"></p><button class="continue-button" type="submit" disabled><span data-copy="continue">Online personalisation coming soon</span></button></div>
         <p class="privacy-note"><span>✦</span> <span data-copy="privacy">Your details stay private and are only used for your invitation.</span></p>
       </form>
     </section>

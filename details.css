@@ -9,3 +9,24 @@
 .selected-frame.is-video video:not([hidden]){position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);max-width:calc(100% - 20px);max-height:calc(100% - 20px);margin:auto;object-fit:contain;}
 .selected-frame{border-radius:8px;}
 .selected-frame img,.selected-frame video{border-radius:3px;}
+.whatsapp-order{margin:0 0 17px;padding:20px 21px;border:1px solid #d7c19a;border-radius:13px;background:linear-gradient(145deg,#fffaf0,#f4ead8);box-shadow:0 7px 20px rgba(68,48,25,.06)}
+.order-status{display:flex;align-items:center;gap:7px;margin:0;color:#843b2c;font-size:8px;font-weight:700;letter-spacing:.13em}
+.order-status span{color:#bd965b;font-size:13px}
+.whatsapp-order h3{margin:8px 0 11px;color:#382b22;font:500 22px/1.25 var(--serif)}
+.order-steps{display:grid;gap:8px;margin:0;padding-left:20px;color:#6f6659;font-size:10px;line-height:1.65}
+.order-steps li{padding-left:2px}
+.order-steps li::marker{color:#a54834;font-family:var(--serif);font-weight:700}
+.order-steps strong{color:#493c2e}
+.whatsapp-button{width:100%;min-height:48px;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;padding:11px 16px;border:1px solid #246b45;border-radius:999px;color:#fffdf8;background:linear-gradient(115deg,#318858,#226943);box-shadow:0 3px 0 #1a5838;text-decoration:none;font-size:12px;font-weight:700;transition:filter .2s,transform .2s,box-shadow .2s}
+.whatsapp-button:hover{filter:brightness(1.07);box-shadow:0 1px 0 #1a5838;transform:translateY(2px)}
+.whatsapp-button>span{font-size:17px}
+.whatsapp-button>b{font-size:15px}
+.whatsapp-number{margin:9px 0 0;color:#8b806f;font-size:9px;text-align:center}
+.coming-soon-note{display:flex;align-items:flex-start;gap:11px;margin:0 0 12px;padding:12px 14px;border:1px solid #e1d4bd;border-radius:10px;color:#7d5a2c;background:#f4eee3}
+.coming-soon-note>span{color:#b18b55}
+.coming-soon-note strong,.coming-soon-note small{display:block}
+.coming-soon-note strong{font-size:10px}
+.coming-soon-note small{margin-top:3px;color:#81786b;font-size:9px;line-height:1.55}
+.continue-button:disabled{border-color:#b9ae9d;color:#fffdf8;background:#aaa092;box-shadow:0 3px 0 #8e8578;cursor:not-allowed;filter:saturate(.55)}
+.continue-button:disabled:hover{transform:none;box-shadow:0 3px 0 #8e8578;filter:saturate(.55)}
+@media(max-width:680px){.whatsapp-order{padding:17px 16px}.whatsapp-order h3{font-size:20px}.order-steps{font-size:10px}.whatsapp-button{min-height:50px;font-size:12px}}

@@ -12,6 +12,7 @@
     ["Nikah Wedding Invitation.png", "Nikah Mubarak", "NIKAH · WEDDING INVITATION", "Nikah wedding invitation design"],
     ["Islamic Wedding Invitation.png", "A Blessed Beginning", "ISLAMIC · WEDDING INVITATION", "Islamic wedding invitation design"]
   ].map(([file,title,subtitle,alt]) => ({file,title,subtitle,alt,price:"₹99"}));
+  let showAllDesigns = false;
   const videos = [
     ["Rajasthan Wedding Invitation Mobile Video.mp4", "Rajasthan Royal", "RAJASTHANI · VIDEO INVITATION"],
     ["Elegant Wedding Invitation Mobile Video.mp4", "Elegant Celebration", "ELEGANT · VIDEO INVITATION"],
@@ -24,14 +25,19 @@
     ["Green  Mobile Video.mp4", "Green Celebration", "GREEN · VIDEO INVITATION"],
     ["White Floral Wedding Mobile Video.mp4", "White Floral", "WHITE FLORAL · VIDEO INVITATION"]
   ].map(([file,title,subtitle])=>({file,title,subtitle,price:"₹199"}));
+  let showAllVideos = false;
   const pathFor = file => `Design/${file.split("/").map(encodeURIComponent).join("/")}`;
   let lastFocus = null;
   function renderDesigns() {
     $("#design-count").textContent = `${String(designs.length).padStart(2,"0")} designs`;
-    grid.innerHTML = designs.map((d,i)=>`<article class="design-card" style="animation-delay:${i*50}ms"><button class="design-image-button" type="button" data-kind="design" data-index="${i}" aria-label="View ${d.title} details"><img src="${pathFor(d.file)}" alt="${d.alt}" loading="${i<3?"eager":"lazy"}"></button><div class="design-card-caption"><span class="design-number">${String(i+1).padStart(2,"0")}</span><div class="design-copy"><h3>${d.title}</h3><p>${d.subtitle}</p></div><span class="preview-arrow" aria-hidden="true">↗</span></div></article>`).join("");
+    grid.innerHTML = designs.slice(0,showAllDesigns?designs.length:6).map((d,i)=>`<article class="design-card" style="animation-delay:${i*50}ms"><button class="design-image-button" type="button" data-kind="design" data-index="${i}" aria-label="View ${d.title} details"><img src="${pathFor(d.file)}" alt="${d.alt}" loading="${i<3?"eager":"lazy"}"></button><div class="design-card-caption"><span class="design-number">${String(i+1).padStart(2,"0")}</span><div class="design-copy"><h3>${d.title}</h3><p>${d.subtitle}</p></div><span class="preview-arrow" aria-hidden="true">↗</span></div></article>`).join("");
+    $("#show-more-designs").hidden = showAllDesigns || designs.length <= 6;
+    $("#show-more-designs").setAttribute("aria-expanded",String(showAllDesigns));
   }
   function renderVideos() {
-    videoGrid.innerHTML = videos.map((v,i)=>`<article class="video-card"><button class="video-preview" type="button" data-kind="video" data-index="${i}" aria-label="Open ${v.title} video invitation details"><video src="${pathFor(`premium Clip/${v.file}`)}" muted playsinline preload="metadata" aria-label="${v.title} invitation video preview"></video><span class="video-hint">Hover to preview <i>▶</i></span></button><div class="design-card-caption"><span class="design-number">${String(i+1).padStart(2,"0")}</span><div class="design-copy"><h3>${v.title}</h3><p>${v.subtitle}</p></div><span class="preview-arrow" aria-hidden="true">↗</span></div></article>`).join("");
+    videoGrid.innerHTML = videos.slice(0,showAllVideos?videos.length:6).map((v,i)=>`<article class="video-card"><button class="video-preview" type="button" data-kind="video" data-index="${i}" aria-label="Open ${v.title} video invitation details"><video src="${pathFor(`premium Clip/${v.file}`)}" muted playsinline preload="metadata" aria-label="${v.title} invitation video preview"></video><span class="video-hint">Hover to preview <i>▶</i></span></button><div class="design-card-caption"><span class="design-number">${String(i+1).padStart(2,"0")}</span><div class="design-copy"><h3>${v.title}</h3><p>${v.subtitle}</p></div><span class="preview-arrow" aria-hidden="true">↗</span></div></article>`).join("");
+    $("#show-more-videos").hidden = showAllVideos || videos.length <= 6;
+    $("#show-more-videos").setAttribute("aria-expanded",String(showAllVideos));
     videoGrid.querySelectorAll(".video-preview").forEach(button=>{
       const video=button.querySelector("video");
       button.addEventListener("mouseenter",()=>{video.currentTime=0;video.play().catch(()=>{});});
@@ -92,6 +98,8 @@
     authMessage.textContent="Your details look complete, but account sign-in is not connected yet. Connect a secure authentication service to create accounts and log in.";
   }));
   document.addEventListener("click",event=>{const button=event.target.closest("[data-kind]");if(button)openPreview(button.dataset.kind,Number(button.dataset.index),button);});
+  $("#show-more-designs").addEventListener("click",()=>{showAllDesigns=true;renderDesigns();});
+  $("#show-more-videos").addEventListener("click",()=>{showAllVideos=true;renderVideos();});
   $("#close-preview").addEventListener("click",closePreview);
   modal.querySelectorAll("[data-close-preview]").forEach(button=>button.addEventListener("click",closePreview));
   document.addEventListener("keydown",event=>{if(event.key==="Escape"){closePreview();closeAuth();}});

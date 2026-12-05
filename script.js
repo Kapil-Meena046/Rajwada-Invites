@@ -18,7 +18,11 @@
     ["_ Wedding Invitation Instagram Story.mp4", "Wedding Story", "INSTAGRAM STORY · VIDEO INVITATION"],
     ["Pink Floral Wedding Invitation Mobile Video.mp4", "Pink Floral", "FLORAL · VIDEO INVITATION"],
     ["_Nikaah Invitation Mobile Video.mp4", "Nikaah Mubarak", "NIKAH · VIDEO INVITATION"],
-    ["Blue Wedding Invitation Mobile Video.mp4", "Blue Royalty", "BLUE · VIDEO INVITATION"]
+    ["Blue Wedding Invitation Mobile Video.mp4", "Blue Royalty", "BLUE · VIDEO INVITATION"],
+    ["Purple Mobile Video.mp4", "Purple Celebration", "PURPLE · VIDEO INVITATION"],
+    ["Pink  Mobile Video.mp4", "Pink Celebration", "PINK · VIDEO INVITATION"],
+    ["Green  Mobile Video.mp4", "Green Celebration", "GREEN · VIDEO INVITATION"],
+    ["White Floral Wedding Mobile Video.mp4", "White Floral", "WHITE FLORAL · VIDEO INVITATION"]
   ].map(([file,title,subtitle])=>({file,title,subtitle,price:"₹199"}));
   const pathFor = file => `Design/${file.split("/").map(encodeURIComponent).join("/")}`;
   let lastFocus = null;

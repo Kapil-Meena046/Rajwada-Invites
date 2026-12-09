@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const $ = selector => document.querySelector(selector);
-  const grid = $("#design-grid"), videoGrid = $("#video-grid"), modal = $("#preview-modal");
+  const grid = $("#design-grid"), videoGrid = $("#video-grid"), websiteGrid = $("#website-grid"), modal = $("#preview-modal");
   const designs = [
     ["Rajasthani royal wedding invitation.png", "The Royal Garden", "MEHENDI GREEN · GOLD · HERITAGE", "Green and gold Rajasthani wedding invitation with a royal arch"],
     ["Royal Rajasthani wedding invitation.png", "Padharo Mhare Des", "JAIPUR · RAJASTHANI WEDDING", "Traditional Hindi wedding invitation with Rajasthani palace details"],
@@ -25,6 +25,9 @@
     ["Green  Mobile Video.mp4", "Green Celebration", "GREEN · VIDEO INVITATION"],
     ["White Floral Wedding Mobile Video.mp4", "White Floral", "WHITE FLORAL · VIDEO INVITATION"]
   ].map(([file,title,subtitle])=>({file,title,subtitle,price:"₹199"}));
+  const websites = [
+    {file:"Website/Rose & Riwaaz/index.html", preview:"Website/Rose & Riwaaz/assets/intro.mp4", title:"Rose & Riwaaz", subtitle:"CINEMATIC · INTERACTIVE WEDDING WEBSITE", alt:"Rose and Riwaaz wedding invitation website", price:"₹399"}
+  ];
   let showAllVideos = false;
   const pathFor = file => `Design/${file.split("/").map(encodeURIComponent).join("/")}`;
   let lastFocus = null;
@@ -46,28 +49,40 @@
       button.addEventListener("blur",()=>{video.pause();video.currentTime=0;});
     });
   }
+  function renderWebsites() {
+    websiteGrid.innerHTML = websites.map((w,i)=>`<article class="website-card design-card" style="animation-delay:${i*50}ms"><button class="website-preview" type="button" data-kind="website" data-index="${i}" aria-label="View ${w.title} website details"><video src="${pathFor(w.preview)}" muted playsinline preload="metadata" aria-label="${w.title} website preview"></video><span class="website-preview-label"><i>✦</i> INTERACTIVE INVITATION</span><span class="website-open-mark" aria-hidden="true">↗</span></button><div class="design-card-caption"><span class="design-number">${String(i+1).padStart(2,"0")}</span><div class="design-copy"><h3>${w.title}</h3><p>${w.subtitle}</p><p class="card-price">${w.price}</p></div><button class="website-details-button" type="button" data-kind="website" data-index="${i}">View details <span aria-hidden="true">↗</span></button></div></article>`).join("");
+    websiteGrid.querySelectorAll(".website-preview video").forEach(video=>{
+      const button=video.closest("button");
+      button.addEventListener("mouseenter",()=>video.play().catch(()=>{}));
+      button.addEventListener("mouseleave",()=>{video.pause();video.currentTime=0;});
+      button.addEventListener("focus",()=>video.play().catch(()=>{}));
+      button.addEventListener("blur",()=>{video.pause();video.currentTime=0;});
+    });
+  }
   function openPreview(kind,index,trigger){
-    const item=(kind==="video"?videos:designs)[index]; if(!item)return;
+    const item=(kind==="video"?videos:kind==="website"?websites:designs)[index]; if(!item)return;
     lastFocus=trigger;
-    const image=$("#preview-image"), video=$("#preview-video");
+    const image=$("#preview-image"), video=$("#preview-video"), website=$("#preview-website");
     video.pause(); video.removeAttribute("src"); video.load(); image.removeAttribute("src");
+    website.hidden=true;website.removeAttribute("src");
     if(kind==="video"){image.hidden=true;video.hidden=false;video.src=pathFor(`premium Clip/${item.file}`);video.poster="";}
+    else if(kind==="website"){image.hidden=true;video.hidden=true;website.hidden=false;website.src=pathFor(item.file);}
     else{video.hidden=true;image.hidden=false;image.src=pathFor(item.file);image.alt=item.alt;}
     $("#preview-title").textContent=item.title;
-    $(".preview-header .eyebrow").textContent=`Rajwada Invites · ${kind==="video"?"Video":"Wedding"} invitation`;
-    $("#preview-caption").textContent=kind==="video"?"Video invitation · shareable mobile clip":"Wedding invitation design · personalised for your celebration";
+    $(".preview-header .eyebrow").textContent=`Rajwada Invites · ${kind==="video"?"Video":kind==="website"?"Website":"Wedding"} invitation`;
+    $("#preview-caption").textContent=kind==="video"?"Video invitation · shareable mobile clip":kind==="website"?"Interactive wedding invitation website · personalised for your celebration":"Wedding invitation design · personalised for your celebration";
     $("#buy-invitation").innerHTML=`Buy it now <strong>${item.price}</strong>`;
     modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";$("#close-preview").focus();
   }
   $("#buy-invitation").addEventListener("click",()=>{
     const title=$("#preview-title").textContent;
-    const kind=$("#preview-video").hidden?"design":"video";
-    const item=(kind==="video"?videos:designs).find(entry=>entry.title===title);
+    const kind=$("#preview-website").hidden?($("#preview-video").hidden?"design":"video"):"website";
+    const item=(kind==="video"?videos:kind==="website"?websites:designs).find(entry=>entry.title===title);
     if(!item)return;
-    const params=new URLSearchParams({kind,file:kind==="video"?`premium Clip/${item.file}`:item.file,title:item.title,price:item.price});
+    const params=new URLSearchParams({kind,file:kind==="video"?`premium Clip/${item.file}`:item.file,title:item.title});
     window.location.href=`invitation-details.html?${params.toString()}`;
   });
-  function closePreview(){if(!modal.classList.contains("open"))return;modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.style.overflow="";$("#preview-image").removeAttribute("src");const v=$("#preview-video");v.pause();v.removeAttribute("src");v.load();lastFocus?.focus();}
+  function closePreview(){if(!modal.classList.contains("open"))return;modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.style.overflow="";$("#preview-image").removeAttribute("src");const v=$("#preview-video");v.pause();v.removeAttribute("src");v.load();const website=$("#preview-website");website.removeAttribute("src");website.hidden=true;lastFocus?.focus();}
   const authModal=$("#auth-modal"), authMessage=$("#auth-message");
   let authTrigger=null;
   function openAuth(){authTrigger=document.activeElement;authModal.classList.add("open");authModal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";$("#login-form [name=email]").focus();}
@@ -103,5 +118,5 @@
   $("#close-preview").addEventListener("click",closePreview);
   modal.querySelectorAll("[data-close-preview]").forEach(button=>button.addEventListener("click",closePreview));
   document.addEventListener("keydown",event=>{if(event.key==="Escape"){closePreview();closeAuth();}});
-  renderDesigns();renderVideos();
+  renderDesigns();renderVideos();renderWebsites();
 })();

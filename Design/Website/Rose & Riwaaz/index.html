@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f2e8">
+  <title>A Wedding Invitation</title>
+  <meta name="description" content="A warm invitation to celebrate a wedding.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arya:wght@400;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <section class="intro" id="intro" aria-label="Wedding invitation introduction">
+      <video class="intro-film" id="introVideo" playsinline muted preload="auto" aria-label="Wedding invitation video">
+        <source src="assets/intro.mp4" type="video/mp4">
+      </video>
+      <div class="intro-shade"></div>
+      <div class="intro-content">
+        <span class="eyebrow">A celebration of love</span>
+        <div class="intro-ornament" aria-hidden="true">✦</div>
+        <h1 id="introNames">Aarav <i>&</i> Meera</h1>
+        <p>invite you to share in their joy</p>
+        <button class="open-button" id="openInvite">Open invitation <span>↓</span></button>
+        <button class="skip-button" id="skipIntro">Skip intro</button>
+      </div>
+    </section>
+
+    <audio id="weddingMusic" src="assets/Roshni Hi Roshni Hai.mp3" preload="auto"></audio>
+    <button class="music-button" id="musicButton" type="button" aria-pressed="false">♫ &nbsp; Play wedding music</button>
+
+
+    <main id="invitation" class="invitation" hidden>
+      <section class="hero" id="home">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <p class="eyebrow" id="heroEyebrow">With joyful hearts, we invite you</p>
+        <h1 class="hero-title"><span id="welcomeEnglish"></span><span class="hindi" id="welcomeHindi"></span></h1>
+        <div class="flourish" aria-hidden="true">❧</div>
+        <p class="hero-copy" id="heroCopy">Together with our families, we would love for you to join us as we begin our forever.</p>
+        <div class="couple-names"><span id="brideName">Meera</span><b>&amp;</b><span id="groomName">Aarav</span></div>
+        <p class="event-line" id="heroDate"></p>
+        <a class="scroll-cue" href="#welcomeNote" aria-label="Scroll to invitation details">⌄</a>
+      </section>
+
+      <section class="welcome-note section-pad" id="welcomeNote">
+        <span class="eyebrow" id="noteEyebrow">A note from our families</span>
+        <h2 id="noteTitle">With love, we invite you</h2>
+        <p id="welcomeMessage"></p>
+        <div class="signature"><span id="signatureText">With love</span> <span aria-hidden="true">♡</span></div>
+      </section>
+
+      <section class="date-section section-pad" id="date">
+        <span class="eyebrow" id="dateEyebrow">A little surprise</span>
+        <h2 id="dateTitle">Scratch to reveal<br>our special day</h2>
+        <div class="scratch-wrap">
+          <div class="scratch-under">
+            <span class="eyebrow">Wedding date</span>
+            <strong id="eventDate"></strong>
+            <span id="eventTime"></span>
+          </div>
+          <canvas id="scratchCanvas" aria-label="Scratch the foil to reveal the wedding date"></canvas>
+        </div>
+        <p class="hint" id="scratchHint">Scratch about half of the gold foil to reveal the date.</p>
+        <button class="pill-button" id="saveDate">Add to calendar</button>
+      </section>
+
+      <section class="countdown-section section-pad">
+        <span class="eyebrow" id="countdownEyebrow">Counting down to forever</span>
+        <h2 id="countdownTitle">Until we say “I do”</h2>
+        <div class="countdown" aria-live="polite">
+          <div><strong id="days">—</strong><span id="daysLabel">Days</span></div>
+          <div><strong id="hours">—</strong><span id="hoursLabel">Hours</span></div>
+          <div><strong id="minutes">—</strong><span id="minutesLabel">Minutes</span></div>
+          <div><strong id="seconds">—</strong><span id="secondsLabel">Seconds</span></div>
+        </div>
+      </section>
+
+      <section class="venue-section section-pad" id="venue">
+        <span class="eyebrow" id="venueEyebrow">Come celebrate with us</span>
+        <h2 id="venueTitle">Meet us there</h2>
+        <div class="map-frame"><iframe id="mapFrame" title="Map showing the wedding venue" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <h3 id="venueName"></h3>
+        <p class="address" id="venueAddress"></p>
+        <p class="address hindi-address" id="venueAddressHindi" lang="hi"></p>
+        <a class="pill-button directions" id="directionsLink" target="_blank" rel="noopener">Get directions ↗</a>
+      </section>
+
+      <footer class="footer section-pad">
+        <div class="footer-ornament" aria-hidden="true">✧</div>
+        <p id="footerMessage">We can’t wait to celebrate with you</p>
+        <strong id="footerNames">Aarav &amp; Meera</strong>
+        <span class="heart" aria-hidden="true">♥</span>
+      </footer>
+
+    </main>
+  </div>
+  <script src="event-details.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

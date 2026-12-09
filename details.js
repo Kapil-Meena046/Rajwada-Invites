@@ -8,13 +8,15 @@
   const copy = (key,lang) => dictionary[key]?.[lang === "hi" ? 1 : 0] || key;
   const validFiles = new Set([
     "Rajasthani royal wedding invitation.png","Royal Rajasthani wedding invitation.png","राजस्थानी मायरा विवाह निमंत्रण.png","Mangal Parinay Invitation.png","Wedding Invitation.png","Punjabi Wedding Invitation.png","Nikah Wedding Invitation.png","Islamic Wedding Invitation.png",
-    "premium Clip/Rajasthan Wedding Invitation Mobile Video.mp4","premium Clip/Elegant Wedding Invitation Mobile Video.mp4","premium Clip/_ Wedding Invitation Instagram Story.mp4","premium Clip/Pink Floral Wedding Invitation Mobile Video.mp4","premium Clip/_Nikaah Invitation Mobile Video.mp4","premium Clip/Blue Wedding Invitation Mobile Video.mp4","premium Clip/Purple Mobile Video.mp4","premium Clip/Pink  Mobile Video.mp4","premium Clip/Green  Mobile Video.mp4","premium Clip/White Floral Wedding Mobile Video.mp4"
+    "premium Clip/Rajasthan Wedding Invitation Mobile Video.mp4","premium Clip/Elegant Wedding Invitation Mobile Video.mp4","premium Clip/_ Wedding Invitation Instagram Story.mp4","premium Clip/Pink Floral Wedding Invitation Mobile Video.mp4","premium Clip/_Nikaah Invitation Mobile Video.mp4","premium Clip/Blue Wedding Invitation Mobile Video.mp4","premium Clip/Purple Mobile Video.mp4","premium Clip/Pink  Mobile Video.mp4","premium Clip/Green  Mobile Video.mp4","premium Clip/White Floral Wedding Mobile Video.mp4",
+    "Website/Rose & Riwaaz/index.html"
   ]);
   const file = params.get("file") || "";
-  const kind = params.get("kind") === "video" ? "video" : "design";
+  const kind = params.get("kind");
+  if (!['design','video','website'].includes(kind)) { location.replace("index.html"); return; }
   if (!validFiles.has(file)) { location.replace("index.html"); return; }
   const title = params.get("title") || "Wedding invitation";
-  const price = kind === "video" ? "₹199" : "₹99";
+  const price = kind === "video" ? "₹199" : kind === "website" ? "₹399" : "₹99";
   $("#selected-title").textContent = title;
   $("#selected-price").textContent = price;
   const orderMessage = `Namaste Rajwada Invites! I would like to order this invitation.\n\nSelected design: ${title}\nPrice: ${price}\n\nI have attached a screenshot of the selected invitation.\n\nCouple's names:\nParents' names:\nWedding events, dates and timings:\nVenue details:\nPhoto requests:\nMusic requests:`;
@@ -22,6 +24,17 @@
   const mediaUrl = `Design/${file.split("/").map(encodeURIComponent).join("/")}`;
   if (kind === "video") {
     const video = $("#selected-video"); $("#selected-frame").classList.add("is-video"); video.src = mediaUrl; video.hidden = false; video.play().catch(() => {}); $("#selected-image").hidden = true;
+  } else if (kind === "website") {
+    const frame = document.createElement("iframe");
+    frame.title = `${title} invitation website preview`;
+    frame.src = mediaUrl;
+    frame.loading = "lazy";
+    frame.style.cssText = "width:100%;height:100%;border:0;background:#fff";
+    const selectedFrame = $("#selected-frame");
+    selectedFrame.classList.add("is-website");
+    selectedFrame.querySelector("img").hidden = true;
+    $("#selected-video").hidden = true;
+    selectedFrame.append(frame);
   } else {
     const image = $("#selected-image"); $("#selected-frame").classList.remove("is-video"); image.src = mediaUrl; image.alt = title; image.hidden = false; $("#selected-video").hidden = true;
   }

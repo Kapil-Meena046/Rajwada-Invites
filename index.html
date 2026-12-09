@@ -20,6 +20,7 @@
     <nav aria-label="Main navigation">
       <a href="#wedding-collection">Wedding collection</a>
       <a href="#video-collection">Video invitations</a>
+      <a href="#website-collection">Invitation websites</a>
     </nav>
     <div class="header-actions">
       <button class="account-button" id="open-auth" type="button" aria-label="Open sign in or sign up" title="Your Rajwada account"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"></circle><path d="M5.5 20c.5-3.8 2.8-5.8 6.5-5.8s6 2 6.5 5.8"></path></svg></button>
@@ -71,6 +72,7 @@
       </div>
     </section>
 
+
     <section class="video-section" id="video-collection" aria-labelledby="video-title">
       <div class="video-heading">
         <p class="eyebrow">02 <span class="eyebrow-line"></span> Moving moments</p>
@@ -79,6 +81,15 @@
       </div>
       <div class="video-grid" id="video-grid"></div>
       <button class="show-more-button" id="show-more-videos" type="button" aria-expanded="false" aria-label="Show more video invitations">Show more video invitations <span aria-hidden="true">↓</span></button>
+    </section>
+
+    <section class="website-section" id="website-collection" aria-labelledby="website-title">
+      <div class="website-heading">
+        <p class="eyebrow">03 <span class="eyebrow-line"></span> A story you can explore</p>
+        <h2 id="website-title">Invitation websites</h2>
+        <p class="section-intro">Explore a complete, interactive wedding invitation website.</p>
+      </div>
+      <div class="website-grid" id="website-grid" aria-live="polite"></div>
     </section>
 
     <section class="closing-note">
@@ -101,7 +112,7 @@
         <div><p class="eyebrow">Rajwada Invites · Wedding collection</p><h2 id="preview-title">Invitation design</h2></div>
         <button class="close-preview" id="close-preview" type="button" aria-label="Close preview">×</button>
       </div>
-      <div class="preview-image-wrap" id="preview-media-wrap"><img id="preview-image" src="" alt=""><video id="preview-video" controls playsinline></video></div>
+      <div class="preview-image-wrap" id="preview-media-wrap"><img id="preview-image" src="" alt=""><video id="preview-video" controls playsinline></video><iframe id="preview-website" title="Invitation website preview" hidden></iframe></div>
       <div class="preview-footer"><div><span id="preview-caption"></span></div><button type="button" class="buy-invitation" id="buy-invitation">Buy it now <strong>₹99</strong></button></div>
     </div>
   </div>
